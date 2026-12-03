@@ -1158,6 +1158,26 @@ document.getElementById('anotherBtn').addEventListener('click', () => {
   });
   steps[0].classList.add('active');
 });
+  
+document.addEventListener('DOMContentLoaded', function () {
+  const submitButtons = document.querySelectorAll(
+    'button[type="submit"], input[type="submit"]'
+  );
+
+  submitButtons.forEach(function (button) {
+    button.disabled = true;
+    button.style.opacity = '0.5';
+    button.style.cursor = 'not-allowed';
+    button.setAttribute('aria-disabled', 'true');
+  });
+
+  document.querySelectorAll('form').forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+    });
+  });
+});
+
 </script>
 </body>
 </html>
